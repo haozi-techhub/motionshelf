@@ -1,0 +1,4 @@
+{
+  "buildCommand": "node sync-index.cjs && mkdir -p dist && cp -R index.html mark.svg style.css app.js catalog.js library.js 动效索引.md clips dist/",
+  "outputDirectory": "dist"
+}

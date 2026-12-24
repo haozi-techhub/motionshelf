@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网页动效库 · MotionShelf</title>
+  <meta name="description" content="按滚动、悬停、拖拽等交互方式查找网页动效。预览短片、收藏案例，复制提示词或导出自己的动效清单。">
+  <meta property="og:title" content="网页动效库 · MotionShelf">
+  <meta property="og:description" content="浏览网页动效短片，查看交互细节，复制提示词。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./catalog.js"></script>
+  <script defer src="./library.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="MotionShelf 首页"><img src="mark.svg" alt="">MotionShelf</a>
+      <nav aria-label="查阅范围">
+        <button id="all" aria-pressed="true">动效库</button>
+        <button id="saved" aria-pressed="false"><i data-icon="bookmark"></i>我的收藏<span id="savedCount"></span></button>
+      </nav>
+      <div class="tools">
+        <button id="sources" aria-label="来源索引" title="来源索引"><i data-icon="layers"></i>来源索引</button>
+        <button id="export" aria-label="导出清单" title="将当前结果的提示词导出为 Markdown"><i data-icon="download"></i>导出清单</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1><span id="title">网页动效库</span><span id="count" aria-live="polite"></span></h1>
+      <div class="search" role="search">
+        <i data-icon="search"></i>
+        <input id="query" type="search" autocomplete="off" aria-label="搜索动效" placeholder="搜索动效名称、效果描述或英文名">
+        <kbd>/</kbd><button type="button" id="clear" aria-label="清空搜索" hidden><i data-icon="x"></i></button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div id="categories" role="group" aria-label="按触发方式筛选"></div>
+      <div class="options">
+        <div class="dropdown">
+          <button id="chooser" aria-haspopup="true" aria-expanded="false" aria-controls="choices"><span>全部来源</span><i data-icon="chevron"></i></button>
+          <div id="choices" hidden></div>
+        </div>
+        <div class="views" role="group" aria-label="视图">
+          <button id="grid" title="网格视图" aria-label="网格视图" aria-pressed="true"><i data-icon="grid"></i></button>
+          <button id="list" title="列表视图" aria-label="列表视图" aria-pressed="false"><i data-icon="list"></i></button>
+        </div>
+      </div>
+    </div>
+    <section id="cards" class="cards" aria-label="动效案例"></section>
+    <section id="empty" hidden><i data-icon="search"></i><h2></h2><p></p><button class="primary"></button></section>
+    <footer><span id="footInfo"></span><button id="top">回到顶部<i data-icon="up"></i></button></footer>
+  </main>
+  <dialog id="detail" aria-labelledby="itemTitle">
+    <div class="detailbar">
+      <button id="prev" title="上一条（←）" aria-label="上一条"><i data-icon="prev"></i></button>
+      <span id="position"></span>
+      <button id="next" title="下一条（→）" aria-label="下一条"><i data-icon="next"></i></button>
+      <button class="close" aria-label="关闭详情" autofocus><i data-icon="x"></i></button>
+    </div>
+    <div class="inside">
+      <div class="preview">
+        <div class="stage"><video id="player" controls muted playsinline loop preload="metadata"></video></div>
+        <div class="cliptools">
+          <div id="speeds" role="group" aria-label="播放速度">
+            <button data-rate="0.5" aria-pressed="false">0.5×</button>
+            <button data-rate="1" aria-pressed="true">1×</button>
+            <button data-rate="1.5" aria-pressed="false">1.5×</button>
+          </div>
+          <a id="file" target="_blank" rel="noopener">打开短片<i data-icon="external"></i></a>
+        </div>
+      </div>
+      <section class="info">
+        <div class="itemhead"><h2 id="itemTitle"></h2><button id="detailSave"></button></div>
+        <div id="english"></div>
+        <div id="ref"></div>
+        <div id="scene"></div>
+        <p id="observed"></p>
+        <div class="promptHead"><h3><i data-icon="spark"></i>Agent 提示词</h3><span>复现建议</span></div>
+        <p id="prompt"></p>
+        <button class="primary" id="detailCopy"><i data-icon="copy"></i>复制提示词</button>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="sourceDialog" aria-labelledby="sourceTitle">
+    <div class="sourceHead"><h2 id="sourceTitle">来源索引</h2><button class="close" aria-label="关闭来源索引" autofocus><i data-icon="x"></i></button></div>
+    <p>视频条目标记了原片时间，网站条目标记了页面位置。短片均为静音，英文名用于检索，提示词中的参数可按项目调整。</p>
+    <section id="sourceList"></section>
+    <small>仅供个人查阅。视频、网页及其素材归原作者所有。</small>
+  </dialog>
+  <dialog id="manual"><div class="sourceHead"><h2>选中并复制提示词</h2><button class="close" aria-label="关闭"><i data-icon="x"></i></button></div><textarea readonly aria-label="提示词"></textarea></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>请启用 JavaScript，或直接查看<a href="./动效索引.md">动效索引</a>。</noscript>
+</body>
+</html>
